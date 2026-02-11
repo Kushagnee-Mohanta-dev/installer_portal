@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal Users can READ and WRITE their own tasks -->
+    <record id="project_task_portal_rule" model="ir.rule">
+        <field name="name">Portal User: Own Installation Tasks</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="domain_force">[
+            ('user_ids', 'in', [user.id]),
+            ('display_in_project', '=', True)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Rule for Internal Users to see ALL tasks -->
+    <record id="internal_user_task_rule" model="ir.rule">
+        <field name="name">Internal User: See All Tasks</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Rule for Internal Users to see all partners -->
+    <record id="internal_user_partner_rule" model="ir.rule">
+        <field name="name">Internal User: See All Partners</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Portal users can see installer contacts -->
+    <record id="portal_installer_partner_rule" model="ir.rule">
+        <field name="name">Portal User: See Installer Contacts</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[('is_installer', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- UPDATED: Portal users can READ and WRITE their own sale orders -->
+    <record id="portal_sale_order_own" model="ir.rule">
+        <field name="name">Portal: see and edit own sale orders</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain_force">['|',
+            ('partner_id', '=', user.partner_id.id),
+            ('partner_id', '=', user.partner_id.commercial_partner_id.id)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- Portal users can see sale order lines -->
+    <record id="portal_sale_order_line_own" model="ir.rule">
+        <field name="name">Portal: see own sale order lines</field>
+        <field name="model_id" ref="sale.model_sale_order_line"/>
+        <field name="domain_force">['|',
+            ('order_id.partner_id', '=', user.partner_id.id),
+            ('order_id.partner_id', '=', user.partner_id.commercial_partner_id.id)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

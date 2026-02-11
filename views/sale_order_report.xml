@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+ 
+
+<template id="portal_order_installer_markup" inherit_id="sale.sale_order_portal_content">
+    <xpath expr="//div[@id='total']" position="inside">
+        <div class="row mt-3">
+            <div class="col-7 ms-auto">
+                <form t-attf-action="/my/orders/update_markup/#{sale_order.id}" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    
+                    <div class="input-group mb-2">
+                        <span class="input-group-text">Markup %</span>
+                        <input type="number" 
+                               step="0.01" 
+                               name="installer_markup_value" 
+                               class="form-control" 
+                               t-att-value="sale_order.installer_markup_value" 
+                               placeholder="0.00"/>
+                        <button class="btn btn-secondary" type="submit">Update</button>
+                    </div>
+                </form>
+
+                <table class="table table-sm border-top-0" t-if="sale_order.installer_markup_amount > 0">
+                    <tr class="border-black o_total">
+                        <td><strong>Installer Markup</strong></td>
+                        <td class="text-end">
+                            <span t-field="sale_order.installer_markup_amount" 
+                                  t-options='{"widget": "monetary", "display_currency": sale_order.currency_id}'/>
+                        </td>
+                    </tr>
+                    <tr class="border-black o_total">
+                        <td><strong>Total with Markup</strong></td>
+                        <td class="text-end">
+                            <span t-field="sale_order.amount_total_with_markup" 
+                                  t-options='{"widget": "monetary", "display_currency": sale_order.currency_id}'/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </xpath>
+</template>
+
+
+
+
+
+
+
+    <template id="report_saleorder_document_installer_markup" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='total']" position="after">
+            <div class="row justify-content-end" t-if="doc.installer_markup_amount > 0">
+                <div class="col-6">
+                    <table class="table table-sm" style="border-top: 1px solid black;">
+                        <tr>
+                            <td><strong>Installer Markup</strong></td>
+                            <td class="text-end">
+                                <span t-field="doc.installer_markup_amount" 
+                                      t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                            </td>
+                        </tr>
+                        <tr class="border-black o_total">
+                            <td><strong>Total with Markup</strong></td>
+                            <td class="text-end">
+                                <span t-field="doc.amount_total_with_markup" 
+                                      t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Custom Report action for installers -->
+  <record id="action_report_saleorder_installer" model="ir.actions.report">
+    <field name="name">Quotation / Order (Installer)</field>
+    <field name="model">sale.order</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">installer_portal.report_saleorder_document_installer</field>
+    <field name="report_file">installer_portal.report_saleorder_document_installer</field>
+    <field name="print_report_name">'Quotation - %s' % (object.name)</field>
+    <field name="binding_model_id" ref="sale.model_sale_order"/>
+    <field name="binding_type">report</field>
+    <field name="paperformat_id" ref="base.paperformat_us"/>
+  </record>
+
+</odoo>
+
+
+
+
+
+
+
+

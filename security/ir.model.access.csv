@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_installer_portal,res.partner.installer.portal,base.model_res_partner,base.group_portal,1,0,0,0
+access_project_task_installer_portal,project.task.installer.portal,project.model_project_task,base.group_portal,1,1,0,0
+access_project_task_type_installer_portal,project.task.type.installer.portal,project.model_project_task_type,base.group_portal,1,0,0,0
+access_project_project_portal,project.project.portal,project.model_project_project,base.group_portal,1,0,0,0
+access_product_template_installer_portal,product.template.installer.portal,product.model_product_template,base.group_portal,1,0,0,0
+access_product_product_installer_portal,product.product.installer.portal,product.model_product_product,base.group_portal,1,0,0,0
+access_sale_order_portal,sale.order.portal,sale.model_sale_order,base.group_portal,1,0,0,0
+access_sale_order_line_portal,sale.order.line.portal,sale.model_sale_order_line,base.group_portal,1,0,0,0
+access_website_portal,website.portal,website.model_website,base.group_portal,1,0,0,0
+access_website_page_portal,website.page.portal,website.model_website_page,base.group_portal,1,0,0,0
+access_website_menu_portal,website.menu.portal,website.model_website_menu,base.group_portal,1,0,0,0
+access_ir_ui_view_portal,ir.ui.view.portal,base.model_ir_ui_view,base.group_portal,1,0,0,0
+
+portal_sale_order_markup,portal.sale.order.markup,sale.model_sale_order,base.group_portal,1,1,0,0

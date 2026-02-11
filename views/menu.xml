@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================= -->
+    <!-- ACTIONS - Must be defined BEFORE menus   -->
+    <!-- ========================================= -->
+    
+    <!-- Dashboard Action -->
+    <record id="action_installer_dashboard" model="ir.actions.client">
+        <field name="name">Installer Dashboard</field>
+        <field name="tag">installer_portal.dashboard</field>
+    </record>
+
+    <!-- Installer Contacts Action -->
+    <record id="action_installer_contacts" model="ir.actions.act_window">
+        <field name="name">Installers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_installer', '=', True)]</field>
+        <field name="context">{
+            'default_is_installer': True,
+            'search_default_is_installer': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Installer
+            </p>
+            <p>
+                Click the create button to add a new installer contact.
+            </p>
+        </field>
+    </record>
+
+    <!-- Portal Users Action -->
+    <record id="action_installer_portal_users" model="ir.actions.act_window">
+        <field name="name">Portal Users</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_installer', '=', True), ('user_ids', '!=', False)]</field>
+        <field name="context">{
+            'search_default_is_installer': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No portal users yet
+            </p>
+            <p>
+                Grant portal access to installers to see them here.
+            </p>
+        </field>
+    </record>
+
+    <!-- My Jobs Action (for installers) -->
+    <record id="action_installer_my_jobs" model="ir.actions.act_window">
+        <field name="name">My Jobs</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,list,form,calendar</field>
+        <field name="domain">[('user_ids', 'in', [uid])]</field>
+        <field name="context">{
+            'search_default_my_tasks': 1,
+            'default_user_ids': [uid]
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No jobs assigned yet
+            </p>
+            <p>
+                Your assigned installation jobs will appear here.
+            </p>
+        </field>
+    </record>
+
+    <!-- All Jobs Action (for managers) -->
+    <record id="action_installer_all_jobs" model="ir.actions.act_window">
+        <field name="name">All Jobs</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,list,form,calendar,gantt</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first installation job
+            </p>
+            <p>
+                Track all installation tasks and assignments here.
+            </p>
+        </field>
+    </record>
+
+    <!-- Products Action -->
+    <record id="action_installer_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{
+            'search_default_filter_to_sell': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Product Catalog
+            </p>
+            <p>
+                Browse products available for installation.
+            </p>
+        </field>
+    </record>
+
+    <!-- Knowledge Base Action -->
+    <record id="action_installer_knowledge" model="ir.actions.act_window">
+        <field name="name">Knowledge Base</field>
+        <field name="res_model">knowledge.article</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Knowledge Base
+            </p>
+            <p>
+                Access installation guides, manuals, and documentation.
+            </p>
+        </field>
+    </record>
+
+    <!-- Downloads Action (using attachments) -->
+    <record id="action_installer_downloads" model="ir.actions.act_window">
+        <field name="name">Downloads</field>
+        <field name="res_model">ir.attachment</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('public', '=', True)]</field>
+        <field name="context">{
+            'default_public': True
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Downloads Center
+            </p>
+            <p>
+                Software, drivers, and installation tools available for download.
+            </p>
+        </field>
+    </record>
+
+    <!-- Installation Reports Action -->
+    <record id="action_installer_installation_report" model="ir.actions.act_window">
+        <field name="name">Installation Reports</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{
+            'search_default_group_by_user': 1,
+            'search_default_group_by_stage': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Installation Statistics
+            </p>
+            <p>
+                View installation metrics and performance reports.
+            </p>
+        </field>
+    </record>
+
+    <!-- Settings Action -->
+    <record id="action_installer_settings" model="ir.actions.act_window">
+        <field name="name">Installer Portal Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'module': 'installer_portal'}</field>
+    </record>
+
+    <!-- ========================================= -->
+    <!-- MENU ITEMS - Reference actions above     -->
+    <!-- ========================================= -->
+
+    <!-- Root Menu -->
+    <menuitem id="menu_installer_portal_root"
+              name="Installer Portal"
+              sequence="10"
+              web_icon="installer_portal,static/description/icon.png"/>
+
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_installer_dashboard"
+              name="Dashboard"
+              parent="menu_installer_portal_root"
+              action="action_installer_dashboard"
+              sequence="10"/>
+
+    <!-- Installers Management -->
+    <menuitem id="menu_installer_management"
+              name="Installers"
+              parent="menu_installer_portal_root"
+              sequence="20"/>
+
+    <menuitem id="menu_installer_contacts"
+              name="All Installers"
+              parent="menu_installer_management"
+              action="action_installer_contacts"
+              sequence="10"/>
+
+    <menuitem id="menu_installer_portal_users"
+              name="Portal Users"
+              parent="menu_installer_management"
+              action="action_installer_portal_users"
+              sequence="20"/>
+
+    <!-- Jobs/Assignments -->
+    <menuitem id="menu_installer_jobs"
+              name="Jobs"
+              parent="menu_installer_portal_root"
+              sequence="30"/>
+
+    <menuitem id="menu_installer_my_jobs"
+              name="My Jobs"
+              parent="menu_installer_jobs"
+              action="action_installer_my_jobs"
+              sequence="10"/>
+
+    <menuitem id="menu_installer_all_jobs"
+              name="All Jobs"
+              parent="menu_installer_jobs"
+              action="action_installer_all_jobs"
+              sequence="20"/>
+
+    <!-- Resources -->
+    <menuitem id="menu_installer_resources"
+              name="Resources"
+              parent="menu_installer_portal_root"
+              sequence="40"/>
+
+    <menuitem id="menu_installer_products"
+              name="Products"
+              parent="menu_installer_resources"
+              action="action_installer_products"
+              sequence="10"/>
+
+    <menuitem id="menu_installer_knowledge"
+              name="Knowledge Base"
+              parent="menu_installer_resources"
+              action="action_installer_knowledge"
+              sequence="20"/>
+
+    <menuitem id="menu_installer_downloads"
+              name="Downloads"
+              parent="menu_installer_resources"
+              action="action_installer_downloads"
+              sequence="30"/>
+
+    <!-- Reports -->
+    <menuitem id="menu_installer_reports"
+              name="Reports"
+              parent="menu_installer_portal_root"
+              sequence="50"/>
+
+    <menuitem id="menu_installer_installation_report"
+              name="Installation Reports"
+              parent="menu_installer_reports"
+              action="action_installer_installation_report"
+              sequence="10"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_installer_configuration"
+              name="Configuration"
+              parent="menu_installer_portal_root"
+              sequence="100"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_installer_settings"
+              name="Settings"
+              parent="menu_installer_configuration"
+              action="action_installer_settings"
+              sequence="10"/>
+
+</odoo>

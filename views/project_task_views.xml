@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Override the default partner to tasks action to include portal tasks -->
+    <record id="project.project_task_action_from_partner" model="ir.actions.act_window">
+        <field name="name">Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="context">{
+            'default_partner_id': active_id,
+        }</field>
+        <field name="domain">[
+            '|', 
+                ('user_ids.partner_id', '=', active_id), 
+                ('partner_id', '=', active_id)
+        ]</field>
+        <field name="search_view_id" ref="project.view_task_search_form"/>
+    </record>
+
+    <!-- Inherit Project Task Form to add custom_state field and action buttons -->
+    <!-- <record id="view_task_form_inherit_installer" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.installer</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml"> -->
+            <!-- Add custom_state field in the status bar alongside stage_id -->
+            <!-- <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="custom_state" widget="statusbar" 
+                       statusbar_visible="new,in_progress,approved,done"
+                       readonly="1"/>
+            </xpath> -->
+            
+            <!-- Add action buttons in the header -->
+            <!-- <xpath expr="//header" position="inside">
+                <button name="action_set_in_progress" 
+                        string="Start Progress" 
+                        type="object"
+                        invisible="custom_state != 'new'"
+                        class="oe_highlight"/>
+                
+                <button name="action_approve" 
+                        string="Approve" 
+                        type="object"
+                        invisible="custom_state != 'in_progress'"
+                        class="oe_highlight"/>
+                
+                <button name="action_mark_done" 
+                        string="Mark as Done" 
+                        type="object"
+                        invisible="custom_state != 'approved'"
+                        class="oe_highlight"/>
+                
+                <button name="action_request_change" 
+                        string="Request Changes" 
+                        type="object"
+                        invisible="custom_state != 'in_progress'"/>
+                
+                <button name="action_cancel" 
+                        string="Cancel" 
+                        type="object"
+                        invisible="custom_state not in ['new', 'in_progress']"
+                        confirm="Are you sure you want to cancel this task?"/>
+                
+                <button name="action_reset_to_new" 
+                        string="Reset to New" 
+                        type="object"
+                        invisible="custom_state != 'change_requested'"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!-- Inherit Task Kanban to show custom_state -->
+    <!-- <record id="view_task_kanban_inherit_installer" model="ir.ui.view">
+        <field name="name">project.task.kanban.inherit.installer</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_kanban_bottom_left')]" position="inside">
+                <field name="custom_state" invisible="1"/>
+                <span class="badge badge-pill" t-attf-class="{{
+                    'badge-info' if record.custom_state.raw_value == 'new' else
+                    'badge-primary' if record.custom_state.raw_value == 'in_progress' else
+                    'badge-warning' if record.custom_state.raw_value == 'change_requested' else
+                    'badge-success' if record.custom_state.raw_value in ['approved', 'done'] else
+                    'badge-secondary'
+                }}">
+                    <field name="custom_state"/>
+                </span>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!-- Inherit Task List to show custom_state -->
+    <!-- <record id="view_task_tree_inherit_installer" model="ir.ui.view">
+        <field name="name">project.task.tree.inherit.installer</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="custom_state" optional="show" 
+                       decoration-info="custom_state == 'new'"
+                       decoration-primary="custom_state == 'in_progress'"
+                       decoration-warning="custom_state == 'change_requested'"
+                       decoration-success="custom_state in ['approved', 'done']"
+                       decoration-muted="custom_state == 'cancelled'"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!-- Add custom_state to search filters -->
+    <!-- <record id="view_task_search_form_inherit_installer" model="ir.ui.view">
+        <field name="name">project.task.search.inherit.installer</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='activities_overdue']" position="after">
+                <separator/>
+                <filter string="New" name="filter_new" domain="[('custom_state', '=', 'new')]"/>
+                <filter string="In Progress" name="filter_in_progress" domain="[('custom_state', '=', 'in_progress')]"/>
+                <filter string="Changes Requested" name="filter_change_requested" domain="[('custom_state', '=', 'change_requested')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('custom_state', '=', 'approved')]"/>
+                <filter string="Done" name="filter_done" domain="[('custom_state', '=', 'done')]"/>
+                <filter string="Cancelled" name="filter_cancelled" domain="[('custom_state', '=', 'cancelled')]"/>
+            </xpath>
+            
+            <xpath expr="//group[@name='group_by']" position="inside">
+                <filter string="Custom Status" name="groupby_custom_state" 
+                        context="{'group_by': 'custom_state'}"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!-- Override the default partner to tasks action -->
+    <record id="project.project_task_action_from_partner" model="ir.actions.act_window">
+        <field name="name">Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field name="context">{
+            'default_partner_id': active_id,
+        }</field>
+        <field name="domain">[
+            '|', 
+                ('user_ids.partner_id', '=', active_id), 
+                ('partner_id', '=', active_id)
+        ]</field>
+        <field name="search_view_id" ref="project.view_task_search_form"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No tasks found for this contact!
+            </p>
+            <p>
+                Tasks assigned to this contact or their user account will appear here.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- My Tasks List with Responsive Views -->
+    <template id="portal_my_tasks" name="My Jobs">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Jobs</t>
+            </t>
+
+            <div class="container mt-4">
+                <t t-if="not tasks">
+                    <div class="alert alert-info">
+                        <i class="fa fa-info-circle"/> No jobs assigned to you yet. Contact your administrator to assign jobs.
+                    </div>
+                </t>
+                <t t-else="">
+                    <!-- Desktop List View (Hidden on mobile) -->
+                    <div class="d-none d-lg-block">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr>
+                                                <th class="ps-4">Task Name</th>
+                                                <th>Project</th>
+                                                <th>Status</th>
+                                                <th>Deadline</th>
+                                                <th class="text-end pe-4">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="tasks" t-as="task">
+                                                <tr>
+                                                    <td class="ps-4">
+                                                        <a t-attf-href="/my/task/#{task.id}" class="text-decoration-none">
+                                                            <strong t-esc="task.name"/>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <span t-if="task.project_id" class="text-muted">
+                                                            <i class="fa fa-folder me-1"/> 
+                                                            <t t-esc="task.project_id.name"/>
+                                                        </span>
+                                                        <span t-else="" class="text-muted">—</span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge" t-attf-class="badge-{{
+                                                            'info' if task.custom_state == 'new' else
+                                                            'primary' if task.custom_state == 'in_progress' else
+                                                            'warning' if task.custom_state == 'change_requested' else
+                                                            'success' if task.custom_state in ['approved', 'done'] else
+                                                            'secondary'
+                                                        }}">
+                                                            <t t-esc="dict(task._fields['custom_state'].selection).get(task.custom_state)"/>
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span t-if="task.date_deadline" class="text-muted">
+                                                            <i class="fa fa-calendar me-1"/>
+                                                            <t t-esc="task.date_deadline.strftime('%Y-%m-%d')"/>
+                                                        </span>
+                                                        <span t-else="" class="text-muted">No deadline</span>
+                                                    </td>
+                                                    <td class="text-end pe-4">
+                                                        <a t-attf-href="/my/task/#{task.id}" 
+                                                           class="btn btn-sm btn-primary">
+                                                            <i class="fa fa-eye me-1"/> View
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile/Tablet Card View (Hidden on desktop) -->
+                    <div class="d-lg-none">
+                        <div class="row">
+                            <t t-foreach="tasks" t-as="task">
+                                <div class="col-12 col-md-6 mb-3">
+                                    <div class="card h-100 shadow-sm">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <h5 class="card-title mb-0">
+                                                    <a t-attf-href="/my/task/#{task.id}" 
+                                                       class="text-decoration-none text-dark">
+                                                        <t t-esc="task.name"/>
+                                                    </a>
+                                                </h5>
+                                                <span class="badge ms-2" t-attf-class="badge-{{
+                                                    'info' if task.custom_state == 'new' else
+                                                    'primary' if task.custom_state == 'in_progress' else
+                                                    'warning' if task.custom_state == 'change_requested' else
+                                                    'success' if task.custom_state in ['approved', 'done'] else
+                                                    'secondary'
+                                                }}">
+                                                    <t t-esc="dict(task._fields['custom_state'].selection).get(task.custom_state)"/>
+                                                </span>
+                                            </div>
+                                            
+                                            <p class="card-text text-muted mb-2" t-if="task.project_id">
+                                                <i class="fa fa-folder me-1"/> 
+                                                <t t-esc="task.project_id.name"/>
+                                            </p>
+                                            
+                                            <p class="card-text text-muted mb-3" t-if="task.date_deadline">
+                                                <i class="fa fa-calendar me-1"/> 
+                                                <t t-esc="task.date_deadline.strftime('%Y-%m-%d')"/>
+                                            </p>
+                                            
+                                            <div class="d-grid">
+                                                <a t-attf-href="/my/task/#{task.id}" 
+                                                   class="btn btn-sm btn-primary">
+                                                    <i class="fa fa-eye me-1"/> View Details
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div t-if="pager" class="o_portal_pager text-center mt-4">
+                        <t t-call="portal.pager"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <!-- Single Task View with Responsive Layout -->
+    <template id="portal_my_task" name="My Job Details">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-12">
+                        <a href="/my/tasks" class="btn btn-sm btn-secondary mb-3">
+                            <i class="fa fa-arrow-left"/> Back to Jobs
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-lg-8 mx-auto">
+                        <div class="card shadow">
+                            <div class="card-header bg-primary text-white">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h4 class="mb-0" t-esc="task.name"/>
+                                    <span class="badge bg-white text-primary ms-2">
+                                        <t t-esc="dict(task._fields['custom_state'].selection).get(task.custom_state)"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Task Information -->
+                                <div class="row mb-4">
+                                    <div class="col-12 col-md-6 mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa fa-info-circle text-primary me-2 fa-lg"/>
+                                            <div>
+                                                <small class="text-muted d-block">Status</small>
+                                                <span class="badge" t-attf-class="badge-{{
+                                                    'info' if task.custom_state == 'new' else
+                                                    'primary' if task.custom_state == 'in_progress' else
+                                                    'warning' if task.custom_state == 'change_requested' else
+                                                    'success' if task.custom_state in ['approved', 'done'] else
+                                                    'secondary'
+                                                }}">
+                                                    <t t-esc="dict(task._fields['custom_state'].selection).get(task.custom_state)"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-12 col-md-6 mb-3" t-if="task.project_id">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa fa-folder text-primary me-2 fa-lg"/>
+                                            <div>
+                                                <small class="text-muted d-block">Project</small>
+                                                <strong t-esc="task.project_id.name"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 mb-3" t-if="task.date_deadline">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa fa-calendar text-primary me-2 fa-lg"/>
+                                            <div>
+                                                <small class="text-muted d-block">Deadline</small>
+                                                <strong t-esc="task.date_deadline.strftime('%Y-%m-%d')"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 mb-3" t-if="task.user_ids">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fa fa-user text-primary me-2 fa-lg"/>
+                                            <div>
+                                                <small class="text-muted d-block">Assigned To</small>
+                                                <strong>
+                                                    <t t-foreach="task.user_ids" t-as="user">
+                                                        <span t-esc="user.name"/>
+                                                        <t t-if="not user_last">, </t>
+                                                    </t>
+                                                </strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="row mb-4" t-if="task.description">
+                                    <div class="col-12">
+                                        <h5 class="border-bottom pb-2">
+                                            <i class="fa fa-align-left me-2"/>Description
+                                        </h5>
+                                        <div class="mt-3" t-field="task.description"/>
+                                    </div>
+                                </div>
+
+                                <!-- Status Change Buttons -->
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h5 class="border-bottom pb-2 mb-3">
+                                            <i class="fa fa-cog me-2"/>Actions
+                                        </h5>
+                                        <form method="post" t-attf-action="/my/task/#{task.id}/update_state">
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                            
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button t-if="task.custom_state == 'new'" 
+                                                        type="submit" name="action" value="set_in_progress"
+                                                        class="btn btn-primary">
+                                                    <i class="fa fa-play me-1"/> Start Progress
+                                                </button>
+
+                                                <button t-if="task.custom_state == 'in_progress'" 
+                                                        type="submit" name="action" value="approve"
+                                                        class="btn btn-success">
+                                                    <i class="fa fa-check me-1"/> Mark as Approved
+                                                </button>
+
+                                                <button t-if="task.custom_state == 'approved'" 
+                                                        type="submit" name="action" value="mark_done"
+                                                        class="btn btn-success">
+                                                    <i class="fa fa-check-circle me-1"/> Mark as Done
+                                                </button>
+
+                                                <button t-if="task.custom_state in ['new', 'in_progress']" 
+                                                        type="submit" name="action" value="cancel"
+                                                        class="btn btn-secondary"
+                                                        onclick="return confirm('Are you sure you want to cancel this task?');">
+                                                    <i class="fa fa-times me-1"/> Cancel
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Portal Quotations List -->
+    <template id="portal_my_quotes" name="My Quotations">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">My Quotations</t>
+            </t>
+
+            <div class="container mt-4">
+                <t t-if="not quotations">
+                    <div class="alert alert-info">
+                        <i class="fa fa-info-circle"/> You have no pending quotations.
+                    </div>
+                </t>
+                <t t-else="">
+                    <!-- Desktop List View -->
+                    <div class="d-none d-lg-block">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="bg-light">
+                                            <tr>
+                                                <th class="ps-4">Reference</th>
+                                                <th>Order Date</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                                <th class="text-end pe-4">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="quotations" t-as="quotation">
+                                                <tr>
+                                                    <td class="ps-4">
+                                                        <a t-attf-href="/my/orders/#{quotation.id}" class="text-decoration-none">
+                                                            <strong t-esc="quotation.name"/>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <span t-esc="quotation.date_order.strftime('%Y-%m-%d')"/>
+                                                    </td>
+                                                    <td>
+                                                        <strong t-esc="quotation.amount_total" 
+                                                                t-options="{'widget': 'monetary', 'display_currency': quotation.currency_id}"/>
+                                                    </td>
+                                                    <td>
+                                                        <span class="badge" t-attf-class="badge-{{
+                                                            'info' if quotation.state == 'draft' else
+                                                            'primary' if quotation.state == 'sent' else
+                                                            'secondary'
+                                                        }}">
+                                                            <t t-if="quotation.state == 'draft'">Quotation</t>
+                                                            <t t-if="quotation.state == 'sent'">Quotation Sent</t>
+                                                        </span>
+                                                    </td>
+                                                    <td class="text-end pe-4">
+                                                        <a t-attf-href="/my/orders/#{quotation.id}" 
+                                                           class="btn btn-sm btn-primary">
+                                                            <i class="fa fa-eye me-1"/> View
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Card View -->
+                    <div class="d-lg-none">
+                        <div class="row">
+                            <t t-foreach="quotations" t-as="quotation">
+                                <div class="col-12 mb-3">
+                                    <div class="card shadow-sm">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <h5 class="card-title mb-0">
+                                                    <a t-attf-href="/my/orders/#{quotation.id}" 
+                                                       class="text-decoration-none text-dark">
+                                                        <t t-esc="quotation.name"/>
+                                                    </a>
+                                                </h5>
+                                                <span class="badge ms-2" t-attf-class="badge-{{
+                                                    'info' if quotation.state == 'draft' else
+                                                    'primary' if quotation.state == 'sent' else
+                                                    'secondary'
+                                                }}">
+                                                    <t t-if="quotation.state == 'draft'">Quotation</t>
+                                                    <t t-if="quotation.state == 'sent'">Sent</t>
+                                                </span>
+                                            </div>
+                                            
+                                            <p class="card-text text-muted mb-2">
+                                                <i class="fa fa-calendar me-1"/> 
+                                                <t t-esc="quotation.date_order.strftime('%Y-%m-%d')"/>
+                                            </p>
+                                            
+                                            <p class="card-text mb-3">
+                                                <strong>Total: </strong>
+                                                <span t-esc="quotation.amount_total" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': quotation.currency_id}"/>
+                                            </p>
+                                            
+                                            <div class="d-grid">
+                                                <a t-attf-href="/my/orders/#{quotation.id}" 
+                                                   class="btn btn-sm btn-primary">
+                                                    <i class="fa fa-eye me-1"/> View Details
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div t-if="pager" class="o_portal_pager text-center mt-4">
+                        <t t-call="portal.pager"/>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

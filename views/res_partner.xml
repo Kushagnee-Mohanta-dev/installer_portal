@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_installer_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.installer.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Add installer field after category_id -->
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="is_installer"/>
+                <field name="user_ids" invisible="1"/>
+                <field name="task_count" invisible="1"/>
+            </xpath>
+            
+            <!-- Add buttons in the button box -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- Portal Access Button for Installers -->
+                <button name="action_grant_installer_portal_access" 
+                        string="Grant Portal Access" 
+                        type="object" 
+                        class="btn-primary"
+                        invisible="is_installer == False or user_ids"
+                        help="Click to create portal access for this installer so they can be assigned tasks"/>
+                
+                <!-- Smart Button for Installer Tasks -->
+                <button class="oe_stat_button" 
+                        name="action_view_installer_tasks" 
+                        type="object" 
+                        icon="fa-tasks"
+                        invisible="is_installer == False or not user_ids"
+                        help="View all tasks assigned to this installer">
+                    <field name="task_count" widget="statinfo" string="Tasks"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_installer" model="ir.ui.view">
+        <field name="name">res.partner.select.installer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='type_person']" position="after">
+                <filter string="Installers" name="is_installer" domain="[('is_installer', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

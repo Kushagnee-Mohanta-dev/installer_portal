@@ -1,0 +1,78 @@
+.o_installer_dashboard {
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+.o_installer_dashboard .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.o_installer_dashboard .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.o_installer_dashboard h2 {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.o_installer_dashboard h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.o_installer_dashboard .card-header {
+    border-bottom: 2px solid #f0f0f0;
+    font-weight: 600;
+}
+
+.o_installer_dashboard .table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+}
+
+.o_installer_dashboard .badge {
+    padding: 0.35em 0.65em;
+    font-weight: 500;
+}
+
+.o_installer_dashboard .btn {
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.o_installer_dashboard .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+/* Stat cards animation */
+.o_installer_dashboard .card-body {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .o_installer_dashboard h2 {
+        font-size: 1.5rem;
+    }
+    
+    .o_installer_dashboard h3 {
+        font-size: 1.5rem;
+    }
+}
